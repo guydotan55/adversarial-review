@@ -1,6 +1,6 @@
 ---
 name: adversarial-review
-description: Runs a ruthless, severity-ranked review that assumes the artifact is broken until proven otherwise, then returns findings + a binary ready/not-ready verdict. Use proactively before approving, locking, shipping, merging, or finalizing ANY artifact (spec, plan, design, architecture, code, PR, doc, config, contract), after finishing each task/phase of a plan, and whenever tempted to say "looks good" / "this is ready" / "good enough" - even if the user did not explicitly ask for a review. If something is about to be signed off, use this first.
+description: Runs a ruthless, severity-ranked review that assumes the artifact is broken until proven otherwise, then returns findings + a binary ready/not-ready verdict. Use before merging a RISKY change (auth/permissions, external send paths, schema/migration, data loss, security, or a project invariant), before locking a spec or plan in a review loop (e.g. guy-loop), or when the user asks for a review. Not a default gate for every merge - when the project defines review tiers (e.g. in its CLAUDE.md), follow them; routine changes get self-verification instead. Never run it per build slice of a build loop; a lighter per-slice code review fits there.
 ---
 
 # Adversarial Review
@@ -13,13 +13,11 @@ A ruthless review pass that assumes the artifact is flawed until proven otherwis
 
 ## When to Use
 
-- Before approving, locking, shipping, merging, or finalizing ANYTHING.
-- The moment you catch yourself thinking "looks good", "this is ready", or "good enough".
-- After finishing each task/phase of a plan, before committing or moving on.
+- Before merging or shipping a change that hits a Risk trigger (see "When to Escalate to a Panel": authz, data-loss, external send paths, schema/migration, security) or a project invariant.
+- Before locking a spec or plan inside a review loop that calls for it (e.g. guy-loop's rounds).
 - When someone asks "is this done?" / "any problems?" / "review this".
-- Whenever a first draft is about to be accepted as final.
 
-Do NOT skip because the artifact "seems simple" - simple artifacts hide unexamined assumptions, which is where the expensive failures live.
+**Not a default gate.** If the project defines review tiers (e.g. "Review before merge" in its CLAUDE.md), follow them: a routine change (UI fix, copy, small bug, docs) is verified by the author (a test that fails before and passes after, green build, a diff read) and needs no reviewer; a mid-size change gets one cheaper single-pass reviewer. When a change is risky, do NOT skip because it "seems simple" - simple artifacts hide unexamined assumptions, which is where the expensive failures live.
 
 ## Who Reviews - Independence Is Structural
 
