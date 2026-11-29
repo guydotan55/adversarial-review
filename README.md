@@ -24,7 +24,7 @@ Then, in a Claude Code session, before you approve, lock, merge or ship somethin
 /adversarial-review docs/spec.md
 ```
 
-The skill also triggers on its own when Claude is about to say "looks good" or "this is ready".
+The skill also triggers on its own before a risky change ships (auth, external sends, schema changes, data loss, security) or when a spec or plan is about to be locked. It is not meant as a gate on every merge: if your project defines review tiers, routine changes get self-verification instead.
 
 ## Why use it
 
